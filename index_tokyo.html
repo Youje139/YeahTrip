@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e6e7e9">
+<title>Tokyo 12.26–12.30</title>
+<style>
+
+:root{--ink:#1d2020;--mut:#8a9090;--ln:rgba(0,0,0,.07);--lm:#e2f533;--ok:#2e9e57}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 95% 0,#f6d6e0 0,transparent 38%),radial-gradient(circle at 0 35%,#d9ecd0 0,transparent 38%),radial-gradient(circle at 100% 80%,#fde3c4 0,transparent 35%),#e6e7e9;background-attachment:fixed;color:var(--ink);font:15px/1.45 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding-bottom:96px}
+.w{max-width:520px;margin:0 auto;padding:16px 14px}
+.card{background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:28px;padding:18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(70,80,90,.07)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin:6px 4px 14px}
+.clock{font-size:56px;font-weight:200;letter-spacing:-2px;line-height:1.05}
+.pill{background:var(--lm);border-radius:99px;padding:5px 13px;font-size:13px;font-weight:600}
+.ttl{display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:300;margin:6px 4px 14px}
+.sec{margin:18px 4px 10px}.sec b{font-size:19px;font-weight:500;display:block}
+h2{font-size:17px;font-weight:600;margin-bottom:4px}.mut{color:var(--mut);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.tile{border:0;text-align:left;color:#fff;border-radius:28px;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;font:inherit;text-shadow:0 1px 8px rgba(0,0,0,.18)}
+.tile b{font-size:21px;font-weight:500}.tile span{font-size:13px;opacity:.92}
+.t1{grid-column:span 2;min-height:120px;background:radial-gradient(circle at 20% 85%,#35b04a,transparent 60%),radial-gradient(circle at 90% 15%,#f4a63c,transparent 55%),#a6e063}
+.t2{background:radial-gradient(circle at 50% 65%,#ff7a1a,transparent 65%),#b6c6ea}
+.t3{background:radial-gradient(circle at 50% 60%,#ff3d7f,transparent 65%),#ffc4d6}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chip{flex:none;border:0;background:rgba(255,255,255,.7);border-radius:99px;padding:8px 15px;font:inherit;color:var(--ink)}
+.chip.on{background:var(--lm);font-weight:600}
+.ev{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--ln);align-items:center}
+.card>.ev:first-child,.card>.pl:first-child{border-top:0}
+.tm{width:46px;flex:none;font-weight:600;font-size:14px}
+.bd{flex:1;min-width:0}.bd b{display:block;font-weight:600}.bd span{color:var(--mut);font-size:13px}
+.map{flex:none;background:var(--lm);color:var(--ink);text-decoration:none;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+.go{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;padding:13px;font-weight:600;margin-bottom:12px}
+.pl{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--ln)}
+.no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--lm);font-size:13px;font-weight:700;display:grid;place-items:center}
+.tag.pg{background:#ffd3e0;color:#8a2346;font-weight:600}
+.tag.ch{background:var(--lm);color:var(--ink);font-weight:600}
+.tag{font-size:11px;background:rgba(0,0,0,.06);border-radius:99px;padding:2px 8px;color:var(--mut);margin-left:6px;font-weight:400}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok);flex:none}
+.done .bd{opacity:.4;text-decoration:line-through}
+.sum{background:radial-gradient(circle at 85% 15%,#ffb3c9,transparent 55%),radial-gradient(circle at 5% 100%,#ffd9a8,transparent 55%),rgba(255,255,255,.8)}
+.sum .big{font-size:38px;font-weight:200;letter-spacing:-1px}
+.bar{height:10px;background:rgba(0,0,0,.08);border-radius:9px;margin:12px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#9bdc5a,#e2f533);border-radius:9px}
+.rate{background:rgba(255,255,255,.8);border:0;border-radius:10px;width:58px;padding:3px 6px;font:inherit}
+.yen{text-align:right;flex:none;font-size:13px}.yen b{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:120px;border:0;border-radius:99px;padding:12px 4px;font:inherit;font-size:14px;font-weight:600;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink)}
+nav button.on{background:var(--lm)}
+.ph{width:54px;height:54px;border-radius:16px;object-fit:cover;flex:none;background:rgba(0,0,0,.05)}
+.ph.add{display:grid;place-items:center;color:var(--mut);font-size:22px;font-weight:200}
+.done .ph{opacity:.45}
+.lb{position:fixed;inset:0;background:rgba(20,22,22,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;z-index:9}
+.lb img{max-width:88vw;max-height:70vh;border-radius:24px;background:#fff}
+.chg{background:var(--lm);border-radius:99px;padding:9px 16px;font-weight:600}
+#err{background:#ffe3e3;color:#a11;padding:10px 14px;font-size:13px;position:relative;z-index:20}
+.star{border:0;background:none;font-size:22px;line-height:1;color:#cfd3d3;padding:0 2px;flex:none}.star.on{color:#f2b705}
+.form{display:flex;flex-direction:column;gap:8px}.form input,.form select{border:0;border-radius:14px;padding:12px 14px;font:inherit;background:rgba(255,255,255,.85)}.form .go{margin:4px 0 0;border:0;font:inherit;font-weight:600;width:100%}
+.t4{grid-column:span 2;min-height:96px;background:radial-gradient(circle at 12% 95%,#5f9cff,transparent 60%),radial-gradient(circle at 92% 8%,#c3a1ff,transparent 55%),#b9d2f5}
+.qa{display:flex;gap:8px;align-items:center}
+.qa select{border:0;border-radius:14px;padding:12px 6px;font:inherit;background:rgba(255,255,255,.9);max-width:108px;color:var(--ink)}
+.qa input{flex:1;min-width:0;border:0;border-radius:14px;padding:12px;font:inherit;background:rgba(255,255,255,.9);color:var(--ink)}
+.qa button{border:0;border-radius:99px;padding:12px 16px;background:var(--lm);font:inherit;font-weight:600;color:var(--ink)}
+.x{border:0;background:none;color:var(--mut);font-size:16px;padding:6px 8px;flex:none}
+nav button{font-size:12.5px;white-space:nowrap;padding:12px 2px}
+.t5{min-height:120px;background:radial-gradient(circle at 20% 92%,#2fbf86,transparent 62%),radial-gradient(circle at 92% 8%,#ffe27a,transparent 55%),#b6e2c8}
+.t6{min-height:120px;background:radial-gradient(circle at 50% 72%,#ff8a5b,transparent 66%),#ffd9c4}
+.form2{display:flex;flex-direction:column;gap:10px}
+.form2 .row{display:flex;gap:8px;align-items:center}
+.form2 input:not([type=checkbox]),.form2 select{min-width:0;flex:1;border:0;border-radius:14px;padding:12px;font:inherit;background:rgba(255,255,255,.9);color:var(--ink)}
+.won{flex:1;font-weight:600;text-align:right}
+.btn{background:rgba(255,255,255,.9);border-radius:99px;padding:11px 14px;font-weight:600;white-space:nowrap;font-size:14px}
+.add{margin-left:auto;border:0;border-radius:99px;padding:12px 22px;background:var(--lm);font:inherit;font-weight:700;color:var(--ink)}
+.tfl{display:flex;gap:8px;align-items:center}
+.warn{color:#b3261e;font-size:13px}
+textarea{width:100%;border:0;border-radius:16px;padding:12px;font:inherit;line-height:1.55;background:rgba(255,255,255,.9);color:var(--ink);resize:vertical;margin-top:8px}
+.rs{margin-top:6px;border:0;background:none;color:var(--mut);font:inherit;font-size:13px;text-decoration:underline;padding:6px 0}
+nav{gap:4px}nav button{font-size:12px}
+</style></head><body><div class="w" id="app"></div>
+<nav id="nav"></nav>
+<script>
+
+// ===== 데이터: 여기만 고치면 됩니다 =====
+const START='2026-12-26';
+const DAYS=[
+{d:'12/26',w:'토',t:'인천 → 도쿄',ev:[
+['08:00','인천공항 도착·출국심사','','인천국제공항 제1여객터미널'],
+['10:25','제주항공 7C1103','인천 → 나리타 (12:50 도착)','나리타국제공항'],
+['12:50','숙소로 이동','스카이라이너 → 우에노 → 히비야선, 약 1시간','소테츠 프레사인 도쿄 니혼바시 가야바초'],
+['15:00','짐 두고 고쿄 교엔','가야바초→다케바시 12분, 입장마감 15:30','고쿄히가시교엔'],
+['17:00','마루노우치 일루미네이션','도쿄역 쇼핑·저녁(야바톤, 네무로 하나마루)','마루노우치 브릭스퀘어'],
+['20:00','도쿄역 주변 구경','돈키호테','도쿄역'],
+['22:00','숙소 도착','마트에서 아침거리 (마루에츠 프티)','마루에츠 프티 니혼바시혼초']]},
+{d:'12/27',w:'일',t:'센소지 · 우에노 · 아키하바라',ev:[
+['07:30','숙소 → 센소지','니혼바시→아사쿠사 30분','센소지'],
+['08:00','센소지·나카미세 거리','','센소지'],
+['09:30','우에노로 이동','아사쿠사→우에노 15분','우에노역'],
+['10:00','우에노 모리 미술관','신시내티전, 예약 필요','우에노노모리미술관'],
+['12:00','우에노~아키하바라 구경','도보 이동, 장난감·가챠·라멘','아키하바라 라디오회관'],
+['18:00','저녁 니혼바시','다카시야마 와규, 카네코한노스케 텐동','카네코한노스케 니혼바시'],
+['20:00','도쿄역 우측 구경','돈키호테 캐피탈','도쿄역']]},
+{d:'12/28',w:'월',t:'이케부쿠로 · 신주쿠 · 요요기',ev:[
+['08:00','커피하우스 로즈 아침','숙소에서 도보 10분','커피하우스 로즈 니혼바시'],
+['09:00','이케부쿠로로 이동','가야바초→이케부쿠로 40분','이케부쿠로역'],
+['09:40','이케부쿠로','애니메이트·선샤인시티·치이카와파크, 점심 트리톤/무테키야','선샤인시티'],
+['14:00','신주쿠 쇼핑','가고싶은곳 탭의 순서대로','신주쿠역'],
+['15:00','요요기','리틀 커피냅 → 미피그 → 모노클숍','미피그 요요기']]},
+{d:'12/29',w:'화',t:'하라주쿠 · 오모테산도 · 시부야',ev:[
+['오전','하라주쿠','다이소·타케시타 거리·크롬하츠·펜더','타케시타 거리'],
+['오후','오모테산도','모마·엔지니어드가먼츠·소우소우','모마 디자인 스토어 오모테산도'],
+['오후','시부야','닌텐도 도쿄·타워레코드, 다이칸야마 킨토·츠타야','닌텐도 도쿄'],
+['17:00','시부야 스카이','17:00 입장','시부야 스카이'],
+['20:00','저녁 시부야','카츠미도리 / 치즈스탠드(월 휴무)','카츠미도리 시부야'],
+['22:00','숙소 복귀','시부야→숙소 약 30분','']]},
+{d:'12/30',w:'수',t:'롯폰기 · 긴자 · 귀국',ev:[
+['07:00','준비·체크아웃','짐은 숙소에 맡기기','소테츠 프레사인 도쿄 니혼바시 가야바초'],
+['08:00','롯폰기로 이동','가야바초→가미야초 히비야선 30분','도쿄타워'],
+['09:00','롯폰기','도쿄타워·조조지·아자부다이힐즈·점심','아자부다이힐즈'],
+['11:00','긴자','츠타야·산리오월드·로프트·마지막 쇼핑','긴자 츠타야 서점'],
+['14:00','숙소에서 짐 찾기','14:00-14:40','소테츠 프레사인 도쿄 니혼바시 가야바초'],
+['14:40','나리타 공항 이동','','나리타국제공항'],
+['18:45','이스타 ZE604','나리타 → 인천 (21:35 도착)','나리타국제공항']]}];
+// 카테고리|이름|메모 (위에서 아래 = 대략적인 동선 순서)
+const P={'신주쿠':`쇼핑|이세탄 신주쿠|10-20, 비비안웨스트우드 입점
+쇼핑|빔즈 재팬 신주쿠|
+쇼핑|키디랜드 신주쿠점|
+체인|애니메이트 신주쿠|
+체인|Sanrio Now LUMINE EST Shinjuku|산리오
+체인|Franc Franc Shinjuku Southern Terrace|
+쇼핑|비비안웨스트우드 레드 라벨 신주쿠|
+쇼핑|Gap Store Shinjuku Flagship|
+체인|빅카메라 신주쿠 히가시구치점|4층 키티천국
+체인|Standard Products 빅카메라 신주쿠|
+체인|스탠다드 프로덕트 신주쿠|10-22
+체인|몽벨 신주쿠미나미구치|물량 가장 많음
+체인|돈키호테 신주쿠가부키초점|
+체인|핸즈 신주쿠점|잡화
+쇼핑|Living Design Center OZONE|자재 라이브러리
+쇼핑|Iosys Nishi-Shinjuku|아이폰
+체인|다이소 신주쿠서브나드점|천원샵
+체인|Can*Do Nishi-Shinjuku|백엔샵
+체인|Can*Do Seibu Shinjuku PePe|백엔샵
+체인|로손스토어 100 신주쿠잇초메|편의점
+체인|Lawson Store 100 Shinjuku 5-chome|편의점
+체인|마츠모토키요시 신주쿠|드럭
+체인|다이코쿠 드럭 신주쿠 동쪽 출구점|드럭
+체인|다이코쿠 드럭 가부키초잇초메점|드럭
+체인|OS Drug Shinjuku|드럭
+체인|썬드럭 신주쿠 니시구찌점|드럭
+맛집|소의마력 신주쿠|야키니꾸
+맛집|록카센 신주쿠|야키니쿠
+맛집|NIKUtoTAMAGO Shinjuku|함박스테이크
+맛집|Ningyocho Imahan Shinjuku Takashimaya|샤부샤부, 야키니꾸
+체인|규카츠 모토무라 신주쿠 본점|맛집
+체인|규카츠 모토무라 신주쿠 알타우라점|맛집
+맛집|우동 신|
+카페|커피 세이부|
+카페|오이와케당고 혼포 신주쿠|300년 역사 당고
+관광|T2 SHINJUKU|나이트클럽`,
+'이케부쿠로':`체인|애니메이트 이케부쿠로 본점|
+쇼핑|세이부 이케부쿠로 본점|
+쇼핑|선샤인시티|반다이 다마고치
+쇼핑|Bandai Namco Cross Store Tokyo|다마고치
+쇼핑|치이카와파크 이케부쿠로|
+체인|돈키호테 이케부쿠로|
+체인|스탠다드 프로덕트 이케부쿠로|
+쇼핑|세이유 이케부쿠로|대형마트
+쇼핑|히가시이케부쿠로 옛날문방구|옛날문방구
+맛집|트리톤 도쿄 이케부쿠로점|초밥, 웨이팅 1-2시간
+맛집|무테키야 이케부쿠로|라멘
+관광|선샤인 수족관|`,
+'하라주쿠·오모테산도':`쇼핑|도큐 플라자 하라주쿠 하라카도|다마고치
+쇼핑|niko and ... TOKYO|
+체인|산리오 하라주쿠점|3층 플래그십 산리오
+쇼핑|THANK YOU MART Harajuku Omotesando|390엔 산리오 마트
+체인|다이소 하라주쿠|
+쇼핑|PURIKURA Shop NOA Takeshita Street|프리쿠라
+쇼핑|Brandy Melville Japan|
+쇼핑|common gull products 原宿|옷가게
+쇼핑|히스테릭 글래머|옷
+체인|Chrome Hearts 하라주쿠|
+쇼핑|토즈 하라주쿠|
+쇼핑|타케시타 거리|
+쇼핑|펜더 플래그십 도쿄|악기, 11-20
+쇼핑|오모테산도 힐즈|Amuseum 미술관 굿즈 팝업 본관 지하1f
+쇼핑|모마 디자인 스토어|선물
+쇼핑|엔지니어드가먼츠|
+쇼핑|소우소우 교토 아오야마점|숫자 에코백
+쇼핑|côte&ciel Tokyo|프랑스 가방
+체인|요시다 포터 오모테산도점|
+쇼핑|DIOR Tokyo Omotesando|
+쇼핑|프라다 아오야마점|
+체인|OS Drug Harajuku Shop|드럭
+맛집|토리히사 하라주쿠|야키토리, ¥10,000 이상
+맛집|큐슈 장가라 라멘 하라주쿠점|라멘
+맛집|루크스 랍스터 오모테산도 캣 스트리트|해산물
+맛집|돈카츠 마이센 아오야마 본점|돈카츠
+돼지|mipig cafe Harajuku|동물카페
+돼지|mipig cafe Harajuku Takeshita Street|동물카페
+카페|자이레 푸드 GYRE.FOOD|뷰좋은 카페
+카페|나나야 아오야마점|말차 초콜릿
+카페|넘버슈가 오모테산도점|패스트리
+관광|와타리움 미술관|RM 다녀간 곳
+관광|스파이럴|문화센터
+관광|GYRE Gallery|`,
+'시부야':`쇼핑|닌텐도 도쿄|
+쇼핑|타워 레코드 시부야점|11-22
+체인|시부야 로프트|잡화
+쇼핑|시부야109|
+쇼핑|SPINNS SHIBUYA109店|옷
+쇼핑|PAMM 渋谷PARCO店|옷, 액세서리
+체인|애니메이트 시부야점|
+체인|헬로키티 시부야점|
+체인|mont-bell Shibuya|
+체인|썬드럭 시부야점|드럭
+맛집|우오베이 시부야 도겐자카점|초밥
+맛집|스시 긴자 오노데라 무스코 시부야점|초밥
+맛집|Hakuritabai Hanbey Shibuya Dogenzaka|이자카야
+맛집|모모파라다이스 시부야센터가이점|샤부샤부
+맛집|시부야 치즈 스탠드|피자, 월 휴무
+맛집|d47식당|
+맛집|카츠미도리 시부야|회전초밥
+맛집|소라노 시부야|수제두부
+카페|토리코로루|킷사텐
+카페|RURU SHIBUYA|물멍카페
+카페|차테이 하토우|킷사텐
+관광|시부야 스카이|17:00 입장
+관광|Shibuya Scramble Crossing|`,
+'다이칸야마·나카메구로':`쇼핑|킨토 스토어|그릇
+쇼핑|르 라보 다이칸야마점|향수
+체인|다이칸야마 츠타야 서점|
+체인|Tsutaya Shared Lounge Daikanyama|
+쇼핑|에비스 가든 플레이스|에비스
+관광|포레스트 게이트 다이칸야마|건축
+카페|오니버스 커피 나카메구로점|기차카페
+카페|스타벅스 리저브 로스터리 도쿄|`,
+'롯폰기·도쿄타워':`관광|도쿄 타워|
+관광|조조지|도쿄타워 뷰
+관광|시바 공원|도쿄타워 명당
+관광|1 Chome-2-4 Shibakoen|도쿄타워+시바공원 포토
+관광|세븐일레븐 미나토구 시바 3초메점|도쿄타워 사진
+관광|Fudanotsuji Bridge|도쿄타워뷰 다리
+관광|롯폰기힐스 일루미네이션|도쿄 겨울
+관광|아자부다이힐즈|
+관광|국립신미술관|
+관광|FUJIFILM SQUARE|
+관광|Axis Gallery|
+관광|TOKYO NODE|박람회장
+체인|KAPITAL SOHO ROPPONGI|옷
+체인|KAPITAL Roppongi|옷
+체인|이마카츠 롯폰기 본점|맛집 · 추성훈 카츠
+맛집|토리산와 롯폰기|오야코동
+맛집|미트맨 롯폰기|
+카페|롯본기 커피|로컬 카페
+카페|벌브 커피 로스터즈 롯폰기|산타크루즈 미국 브랜드
+카페|II II II COFFEE|스탠딩 카페 · 롯폰기잇초메역 도보 5분
+카페|STREAMER COFFEE COMPANY|라떼맛집 · 아자부주반점(롯폰기 6초메 근처)
+카페|KUROGI JAPANESE SWEETS LAB|말차빙수 · 시바공원/다이몬역 근처, 도쿄타워 쪽
+카페|Bricolage bread & co.|미슐랭 쉐프 빵+푸글렌 · 롯폰기 케야키자카 지점 기준`,
+'긴자':`체인|긴자 츠타야 서점|
+체인|산리오월드 긴자|
+체인|크롬 하츠 긴자점|
+쇼핑|이세이미야케 긴자|
+쇼핑|지유 긴자점|GU
+체인|스탠다드 프로덕트 긴자|
+체인|긴자 로프트|3층 젤리캣
+쇼핑|도버 스트리트 마켓 긴자|
+쇼핑|긴자 식스|
+쇼핑|Betty Smith GINZA|셀비지 데님
+쇼핑|Ginza Natsuno|젓가락 선물
+체인|Francfranc LUMINE Yurakucho|
+쇼핑|유로 스포츠 도쿄|f1 굿즈
+쇼핑|한큐 맨즈 도쿄|아더에러 5% 할인
+체인|칼디커피팜 신바시점|
+체인|OS drug 긴자점|드럭
+체인|마츠모토키요시 긴자5호점|드럭
+관광|에르메스 긴자|베로니카 얀센 개인전
+맛집|긴자 라이온 비어홀 본점|
+맛집|Kyoto Ramen MORRY Ginza|라멘
+체인|이마카츠 긴자|맛집 · 닭가슴살 카츠
+맛집|마루카츠 긴자|오야코동
+카페|HIIRAGI Ginza|말차빙수
+카페|긴자 츠보야키 이모|에르메스 항아리 고구마
+카페|글릿치 커피 긴자|줄서서먹는 카페
+카페|블루보틀커피 긴자|
+카페|아게산도 긴자|`,
+'도쿄역·니혼바시':`쇼핑|Chiikawa Land TOKYO Station|
+쇼핑|도쿄 캐릭터스트리트|
+쇼핑|KITTE 마루노우치|옥상정원
+체인|PORTER Marunouchi Store|
+체인|요시다 포터 도쿄|
+체인|몽벨 도쿄 교바시점|
+체인|Can*Do Marunouchi Oazo|백엔샵
+체인|Can★Do 東京シティエアターミナル|백엔샵
+체인|Kaldi Coffee Farm Yaesu Underground|
+체인|Lawson KITTE Marunouchi|편의점
+체인|마루에츠 프티 니혼바시혼초|아침거리
+체인|마루에츠푸치 신카와1쵸메점|식료품
+체인|패밀리마트 케이오프렛소인카야바쵸점|숙소 근처 편의점
+관광|Marunouchi Brick Square|
+관광|아티존 미술관|모네 전시
+맛집|Yabaton Tokyo Station Gransta Yaesu|미소 돈까스
+맛집|네무로 하나마루 킷테점|회전초밥
+맛집|카야바마치돈카츠 카라사와|돈카츠, 가야바초
+맛집|니혼바시 돈카츠 하지메 하나레|
+맛집|토리큐 니혼바시|야키토리 이자카야
+맛집|다카시야마 와규 니혼바시|
+맛집|카네코한노스케 니혼바시|텐동
+카페|메이지야스다CAFE 마루노우치|
+카페|Coffeehouse Rouzu|숙소 근처 아침`,
+'우에노·아키하바라':`관광|우에노의 숲 미술관|신시내티전, 예약
+관광|국립서양미술관|리투아니아 대표 작곡가 전시
+쇼핑|야마시로야 장난감 가게|치이카와 산리오
+체인|mont-bell Okachimachi Store|
+체인|Yodobashi Camera Multimedia Akihabara|
+쇼핑|탐탐 하비 샵 아키하바라점|
+쇼핑|하비코로 장난감|가챠 오픈런
+체인|빅 카메라 아키바|
+쇼핑|Yellow Submarine Akihabara RPG S|
+쇼핑|이케베 악기점 - 리보레 아키하바라|
+쇼핑|슈퍼 포테이토 아키하바라 점|
+쇼핑|애니메이션&피규어 스토어: 오타츄 아키하바라|
+쇼핑|아키하바라 라디오회관|
+체인|애니메이트 아키하바라|
+맛집|로스트 비프 오노 아키하바라점|
+맛집|츠케멘 야스베에 아키하바라점|
+체인|규카츠 모토무라 아키하바라점|맛집
+맛집|라멘 카모토네기 우에노|
+맛집|스시로 아키하바라|
+카페|에그 베이비 카페|계란
+카페|Juchheim Matsuzakaya Ueno Store|바움쿠헨`,
+'아사쿠사':`관광|가미나리몬|대형등
+관광|센소지|
+관광|아사쿠사 신사|
+관광|아사쿠사 문화관광센터|전망대
+관광|아사히 스카이룸|루프탑 맥주
+체인|돈키호테 아사쿠사점|다마고치
+쇼핑|갓파바시 도구거리 그릇쇼핑|
+쇼핑|코마츠야|도자기 상점
+쇼핑|덴가마|도자기, 생활식기, 저렴
+맛집|Yakiniku Like Asakusa|야키니쿠
+카페|아사쿠사 실크푸딩 본점|
+카페|이모핏피|고구마 아이스크림
+카페|Asakusa Chaya Tabanenoshi|말차크레페
+카페|Hatoya Asakusa|말차
+돼지|피그닉 카페 아사쿠사|미니피그 카페`,
+'요요기':`카페|리틀 냅 커피 스탠드|기찻길 배경 카페
+돼지|pignic cafe 代々木公園店|동물카페
+쇼핑|모노클 숍 도쿄|프라다 잡지
+돼지|미피그 요요기|10-20
+관광|세븐일레븐 요요기 센다가야 4초메점|기찻길뷰
+카페|Le Souffle|수플레 · 요요기역 근처
+카페|Paddlers Coffee|요요기우에하라(니시하라)점 기준, 요요기공원 서쪽
+카페|선데이 베이크 샵|패스트리 · 하츠다이역 근처
+카페|Ella Records|연남스타일 카페 · 니시하라, 하타가야~요요기우에하라 사이`,
+'시나가와':`쇼핑|NEWoMan 다카나와|뷰맛집
+체인|mont-bell Shinagawa Store|
+관광|2 Chome-1-1 Katsushima Shinagawa|도쿄 플리마켓`,
+'기타·확인필요':`체인|Daiso|천원샵, 지점 2곳 저장
+체인|Loft|잡화
+체인|핸즈 도쿄 점|잡화
+체인|Seria|백엔샵
+체인|Seria Marui Kinshichō|킨시초
+체인|Standard Products|3곳 저장
+체인|Sanrio Gift Gate|산리오
+체인|Sanrio|산리오, 지점 확인
+체인|Kapital|의류, 4곳 저장
+쇼핑|PAMM家|리빙
+쇼핑|Karimoku Commons Tokyo|가구
+쇼핑|OZEKI Tokyo Gallery|리빙
+쇼핑|Bullpen|생활용품
+쇼핑|à côté|잡화
+쇼핑|ADERERROR Tokyo Space|아더에러
+체인|Chrome Hearts クロムハーツ|
+쇼핑|Aun Craft Antique|가챠 공예품
+쇼핑|마루망 스토어|슈퍼
+체인|FAMIMA FLAGSHIP STORE|편의점
+체인|Lawson Store 100|편의점
+쇼핑|Actus Toyosu|가구
+쇼핑|KDDI|휴대폰 판매점
+쇼핑|Gashapon Bandai Official Shop|가챠
+쇼핑|TOKYO BANANA 1F STUDIO|치이카와 도쿄바나나
+체인|Don Quijote Cosmetics Donki|코스메틱 돈키
+체인|플래티넘 돈키호테 시로카네다이점|명품 라인업
+체인|Okashi Donki and Osake Donki|키라키라 돈키+과자
+쇼핑|SKAC SKWAT KAMEARI ART CENTER|복합문화공간
+쇼핑|UMIKAZE KITCHEN|복합문화 엔터테인먼트
+쇼핑|BUTTER Bei Pasture Diary Farm|수제버터
+쇼핑|카타누키야 기간한정샵|바움쿠헨
+쇼핑|시보네 라이프스타일 브랜드|
+체인|Daikoku Drug|드럭
+체인|O.S.Pharmacy|드럭
+맛집|Yakiniku Byakutan|야키니쿠
+맛집|테판 베이비|오코노미야키
+맛집|Ko Sushi|초밥
+맛집|Kirin|마파두부
+맛집|토리 차타로|야키토리
+맛집|Yakiton izakaya Yamane Nikuten|이자카야
+맛집|토리톤스시 도쿄 스카이트리타운 소라마치|초밥
+카페|akim'p|크림브륄레
+카페|카부키|커피
+카페|Yū|커피
+카페|요가시 레몬파이|패스트리
+카페|차료 하나조 무카시노|직화 케이크
+카페|Cafe Tapirosu|킷사텐, 팝 샌드위치
+카페|Common|아점저 메뉴 다름
+카페|커피숍 피노키오|팬케이크
+카페|Kichijōji Petit Mura|지브리 감성 카페 · 기치조지(시내에서 멀어요)
+카페|カタヌキヤ 期間限定ショップ|바움쿠헨 · 기간한정샵`};
+
+// 준비물: 종류|항목|메모  (여기만 고치면 목록이 바뀌어요)
+const PREP=`서류·예약|여권|유효기간 확인 · 택스프리 쇼핑할 때도 필요해요
+서류·예약|항공권 e-티켓|12/26 제주항공 7C1103 인천 10:25 → 나리타 T3 12:50 · 12/30 이스타 ZE604 나리타 T3 18:45 → 인천
+서류·예약|웹 체크인|두 항공사 모두 출발 전에 미리
+서류·예약|Visit Japan Web 등록|여권·항공편·숙소 주소 입력 후 QR 저장 · 필수는 아니고 종이 입국카드로 대신할 수 있어요
+서류·예약|숙소 주소·전화번호 저장|소테츠 프레사 인 도쿄 니혼바시 가야바초 · Visit Japan Web 입력에 필요해요
+서류·예약|여행자 보험|일본은 의료비가 높은 편이에요
+서류·예약|미술관·전망대 예약 확인|우에노의 숲 미술관, 시부야 스카이 17:00 등 일정표에 적어둔 곳
+서류·예약|예약·티켓 스크린샷|인터넷이 안 될 때를 대비해서
+돈·결제|엔화 현금|작은 가게·식당은 현금만 받는 곳이 있어요
+돈·결제|해외결제 카드|결제 수수료와 한도 확인
+돈·결제|동전지갑|1엔~500엔 동전을 많이 써요
+돈·결제|교통카드|스이카·파스모 (모바일 또는 실물)
+돈·결제|택스프리 영수증 보관|2026년 11월부터 환급 방식이에요. 세금 포함해서 결제하고 출국할 때 환급받아요 (세금 제외 합계 5,000엔 이상)
+통신·전자기기|eSIM·USIM·포켓와이파이|12/26 도착 전에 설치하거나 예약
+통신·전자기기|보조배터리|기내에 들고 타야 해요
+통신·전자기기|충전기·케이블
+통신·전자기기|변환 어댑터|일본 플러그는 모양이 달라요 · 쓰는 기기의 입력 전압도 확인
+통신·전자기기|이어폰
+통신·전자기기|위치 권한 허용|이 사이트의 길찾기에 필요해요
+통신·전자기기|이 사이트 홈 화면에 추가|폰 브라우저의 공유 메뉴에서
+옷·방한|코트·패딩|12월 도쿄는 최고 약 13℃, 최저 약 4℃ (2025년 12월 평균)
+옷·방한|목도리·장갑·모자|필수는 아니지만 있으면 좋아요
+옷·방한|히트텍·내의
+옷·방한|양말 여분|많이 걸어요
+옷·방한|편한 신발|하루 일정이 길어요
+옷·방한|접이식 우산|12월은 비가 적은 편이에요
+옷·방한|핫팩|편의점·돈키호테에서 살 수도 있어요
+위생·약|상비약|감기·소화·진통 · 일부 성분은 일본 반입이 제한될 수 있어요, 출국 전에 확인
+위생·약|처방약·영문 처방전|평소 먹는 약이 있다면
+위생·약|마스크·손소독제
+위생·약|세면도구·화장품
+위생·약|렌즈·안경
+위생·약|손수건·물티슈|공중화장실에 손 닦을 휴지가 없는 곳이 있어요
+가방·팁|에코백·접이식 가방|쇼핑이 많아서 돌아올 때 짐이 늘어요
+가방·팁|지퍼백·비닐봉지|길에 쓰레기통이 적어서 쓰레기 보관용으로
+가방·팁|캐리어 빈 공간|살것 리스트 기준으로 남겨두기
+가방·팁|연말 휴무 확인|12/29~1/3 일부 매장·식당이 쉴 수 있어요. 가고싶은곳 영업일 확인
+출국·귀국 당일|12/26 출발 전 최종 확인|여권, 항공권, 엔화, 충전
+출국·귀국 당일|12/30 체크아웃·짐 맡기기|아침 체크아웃 후 짐 맡기고 14:00에 찾기 (일정표 기준)
+출국·귀국 당일|면세 반출 확인|나리타 T3에서 수하물 맡기기 전에 공항 단말기로 확인
+출국·귀국 당일|면세품 바로 꺼낼 수 있게|세관에서 보여달라고 할 수 있어요
+출국·귀국 당일|귀국 면세 한도 확인|한국 기본 미화 800달러
+출국·귀국 당일|남은 엔화·동전 쓰기|공항 면세점이나 편의점에서`;
+
+// 경비 종류 / 택스프리 단계 / 택스프리 메모장 기본 내용
+const ECATS=['식비','쇼핑','교통','입장료','숙소','기타'];
+const TFSTEPS=`쇼핑 전|Visit Japan Web에서 여권을 카메라로 읽어 등록해 두기 (면세 기능에 필요해요)
+매장에서|여권(매장에 따라 VJW QR)을 보여주고 세금 포함 가격으로 결제
+매장에서|환급 방법 등록 (카드·캐시리스·현금 등, 매장마다 달라요)
+보관|영수증 보관 · 면세품은 출국 전까지 개봉·사용 금지
+출국일|나리타 T3 국제선 출발 로비의 세관 키오스크에서 여권 스캔 (수하물 맡기기 전에)
+출국일|GREEN이면 완료, RED면 면세품을 들고 세관 카운터로
+환급|등록한 방법으로 환급 확인 (구매일로부터 90일 이내에 세관 확인 필수)`;
+const TFMEMO=`택스프리 진행 방법 (2026년 11월부터 환급 방식)
+※ 검색한 안내 기준이에요. 매장·공항마다 다를 수 있으니 현장 안내가 우선이에요.
+
+1) 출국 전
+- Visit Japan Web 로그인 → 본인 정보에서 여권을 카메라로 읽기 (면세 기능을 쓰려면 필요해요)
+- QR 코드는 스크린샷으로 저장 (등록 내용을 바꾸면 다시 저장)
+
+2) 매장에서
+- Tax-free 표시가 있는 매장인지 확인
+- 계산할 때 여권 보여주기 (VJW QR로 여권 정보를 보여줄 수 있는 매장도 있어요)
+- 가격은 세금 포함으로 결제하고, 환급받을 방법을 같이 등록해요 (카드·캐시리스·현금 등)
+- 현금 환급이 안 되는 매장도 있으니 계산 전에 물어보기
+- 세금 제외 합계 5,000엔 이상만 대상
+- 영수증은 환급이 끝날 때까지 보관
+
+3) 출국하는 날 (12/30 나리타 T3)
+- 16:00쯤 도착하면 면세 확인부터! 위탁 수하물을 맡기기 전에 끝내야 해요
+- 국제선 출발 로비의 세관 키오스크에서 여권 스캔 → 구매 기록 확인
+- 나리타는 Visit Japan Web으로도 가능해요 (보안검색 전까지, 공항 전용 Wi-Fi 구역에서만)
+- GREEN: 절차 완료 → 수하물 접수
+- RED: 산 면세품을 전부 세관 카운터로 가져가서 직원 확인
+- 호텔에서 미리 처리할 수는 없어요
+
+환급 업체 (매장마다 달라요)
+- 매장이 제휴한 업체가 다르고(J-TaxRefund, Global Blue, JPrefund, PIE VAT 등), 업체마다 사이트에 가입해 여권과 환급 수단을 등록해야 해요
+- 같은 업체 매장끼리는 한 번만 등록해도 돼요 (예: 돈키호테는 J-TaxRefund)
+- 환급 수단·수수료는 업체와 매장마다 달라요. 계산 전에 어느 업체인지, 수수료가 있는지 물어보기
+- 카드 환급은 본인 명의 카드만 가능하고, 결제 카드와 달라도 돼요
+
+4) 환급
+- 세관 확인이 반영되고 매장의 구매 기록 확인까지 끝나면 등록한 방법으로 환급돼요
+- 환급까지 걸리는 기간은 안내에 없었어요
+- 구매일로부터 90일 이내에 세관 확인을 안 하면 환급 불가
+
+주의
+- 확인은 영수증 1장 단위예요. 한 개라도 빠지거나 쓰면 그 영수증 전체가 환급에서 제외돼요
+- 면세품은 출국 전 개봉·사용·섭취 금지 (화장품·과자·약 같은 소모품도 포함)
+- 직접 들고 출국해야 해요. 별송 제도는 2025년 3월 말에 폐지됐어요
+- 면세 처리하다 비행기를 놓쳐도 보상은 없어요. 평소보다 일찍 도착
+
+팁
+- 면세품은 가방 맨 위나 기내 가방에. 위탁 수하물에 넣으면 RED일 때 꺼내기 어려워요
+- 여행 중에 먹거나 쓸 것은 면세로 사지 말고 따로 계산하기
+- 영수증은 사진도 찍어 두기 (경비 탭에서 영수증 사진을 같이 저장할 수 있어요)
+- 같은 매장에서 여러 번 살 때는 영수증이 나뉘는지 확인
+
+내 메모
+- `;
+// 이름|설명|엔|매장
+const SHOP=`고구마맛탕|10분 녹여먹기||세븐일레븐|r2
+고구마 프라페|냉동고 프라페+주물주물||패밀리마트|r3
+오하요 브륄레 아이스크림||430||r4
+미타라시 당고||138|세븐일레븐|r16
+모찌뿌요빵||110|로손|r21
+말차 러브||229|돈키호테|r10
+치이카와 아이라이너||1150|돈키호테|r17
+몽벨 트래킹 선글라스||7700|몽벨|r11
+몽벨 미니 지퍼 월렛||1700|몽벨|r12
+몽벨 LW 숄더백||4900|몽벨|r13
+몽벨 발가락 양말|||몽벨|r23
+산리오 생일키링|||키디랜드|r18
+스타벅스 컵홀더||2950|스타벅스|r14
+맨소래담 메디컬립||980||r9
+로토 리세 글로우|인공눈물|||r8
+쿠마직 아이크림|다크써클|||r7
+엘리스 쇼츠형 생리대 M-L 아이스블루||||r5
+코타츠 양말||||r6
+칸로 구름 젤리 화이트 소다맛|밀키스 젤리|||r15
+키레토레몬 구연산2700||||r19
+인젤리 에너지||||r20
+고구마스틱||||r22
+티롤 초코 치이카와||||r24`;
+</script>
+<script>
+
+(function(){
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const store=load('tk'),pics=load('tkp');
+const ck=k=>!!store[k],split=t=>t.trim().split('\n').map(l=>l.split('|')),p2=n=>String(n).padStart(2,'0');
+const mp=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const rt=l=>{const q=l.slice(0,10).map(p=>p[1]+' 도쿄');return 'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination='+encodeURIComponent(q[q.length-1])+(q.length>1?'&waypoints='+q.slice(0,-1).map(encodeURIComponent).join('%7C'):'')};
+const showErr=m=>{let b=$('#err');if(!b){b=document.createElement('div');b.id='err';document.body.prepend(b)}b.textContent='오류: '+m};
+addEventListener('error',e=>showErr(e.message+' (줄 '+e.lineno+')'));
+const areas=Object.keys(P),shop=split(SHOP);
+let prep=load('tkr');if(!Array.isArray(prep))prep=[];
+let exps=load('tke');if(!Array.isArray(exps))exps=[];
+const rcp=load('tkep');
+const putx=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const fm=n=>Math.round(n).toLocaleString();
+const rate=()=>store.r||8.3;
+const won=e=>e.w>0?e.w:Math.round(e.y*rate());
+const today=()=>{const n=new Date();return n.getFullYear()+'-'+p2(n.getMonth()+1)+'-'+p2(n.getDate())};
+const PC=[...new Set([...split(PREP).map(x=>x[0]),'기타'])];
+const prepAll=()=>split(PREP).map(x=>[x[0],x[1],x[2]||'',-1]).concat(prep.map((x,i)=>[x.c,x.n,x.m||'',i]));
+let cust=load('tkc');if(!Array.isArray(cust))cust=[];
+const lines=a=>split(P[a]).concat(cust.filter(x=>x.a==a).map(x=>[x.c,x.n,x.m]));
+const DA=[['도쿄역·니혼바시'],['아사쿠사','우에노·아키하바라','도쿄역·니혼바시'],['이케부쿠로','신주쿠','요요기'],['하라주쿠·오모테산도','시부야','다이칸야마·나카메구로'],['롯폰기·도쿄타워','긴자']];
+const t0=new Date(START+'T00:00:00'),n0=new Date(),diff=Math.ceil((t0-new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()))/864e5),live=diff<=0&&diff>-5;
+const S={tab:'hm',day:live?-diff:0,area:areas[0],cat:'전체',z:'',zr:'',dr:{},dp:'',msg:'',mrc:0};
+const dd=diff>0?'D-'+diff:live?(1-diff)+'일차':'다녀왔어요';
+const ek=(d,i)=>'e:'+d+':'+i,oc=p=>{if(p.c!='체인')return p.c;const f=(p.m||'').split(' · ')[0];return ['드럭','맛집','카페'].includes(f)?f:'쇼핑'},tc=c=>c=='체인'?'tag ch':c=='돼지'?'tag pg':'tag',pc=a=>lines(a).map(p=>({a,c:p[0],n:p[1],m:p[2]||''}));
+const mins=t=>/^\d/.test(t)?+t.slice(0,2)*60+ +t.slice(3,5):t=='오전'?540:840;
+const chk=(k,on)=>`<input type="checkbox" data-a="chk" data-k="${esc(k)}" ${on?'checked':''}>`;
+const dir=q=>'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination='+encodeURIComponent(q);
+const star=k=>`<button class="star ${ck(k)?'on':''}" data-a="star" data-k="${esc(k)}">★</button>`;
+const map=q=>q?`<a class="map" target="_blank" rel="noopener" href="${dir(q)}">길찾기</a>`:'';
+const evRow=(e,k)=>{const on=ck(k);return `<div class="ev ${on?'done':''}"><div class="tm">${e[0]}</div><div class="bd"><b>${e[1]}</b><span>${e[2]}</span></div>${map(e[3])}${chk(k,on)}</div>`};
+const rc=p=>`<div class="pl"><div class="bd"><b>${p.n}<span class="${tc(p.c)}">${p.c}</span></b><span>${p.m||p.a}</span></div>${star('s:'+p.n)}${map(p.n+' 도쿄')}${chk('v:'+p.n,false)}</div>`;
+const pic=s=>pics[s[0]]||(window.IMG&&window.IMG[s[4]])||'';
+const th=s=>{const p=pic(s);return p?`<img class="ph" src="${p}" data-a="zoom" data-v="${esc(s[0])}">`:`<label class="ph add" data-a="x">+<input type="file" accept="image/*" hidden data-a="photo" data-n="${esc(s[0])}"></label>`};
+const lb=()=>{const s=shop.find(x=>x[0]==S.z);if(!s)return '';return `<div class="lb" data-a="close"><img src="${pic(s)}"><label class="chg" data-a="x">사진 바꾸기<input type="file" accept="image/*" hidden data-a="photo" data-n="${esc(s[0])}"></label></div>`};
+function hm(){const n=new Date(),h=n.getHours(),nm=h*60+n.getMinutes();
+const sl=[[10,'아침',['카페','맛집']],[14,'점심',['맛집']],[17,'오후',['쇼핑','드럭','돼지']],[19,'해질 무렵',['관광','카페']],[22,'저녁',['맛집']],[99,'밤',['드럭','맛집']]].find(s=>h<s[0]);
+const da=DA[S.day],all=da.flatMap(pc).filter(p=>!ck('v:'+p.n)).sort((a,b)=>ck('s:'+b.n)-ck('s:'+a.n));let rec=all.filter(p=>sl[2].includes(oc(p))).slice(0,3);if(!rec.length)rec=all.slice(0,3);
+const D=DAYS[S.day],un=D.ev.map((e,i)=>[e,i]).filter(x=>!ck(ek(S.day,x[1]))),nx=un.find(x=>mins(x[0][0])>=nm-30)||un[0];
+const f=l=>l.filter(k=>ck(k)).length+' / '+l.length;
+const evA=DAYS.flatMap((d,di)=>d.ev.map((e,i)=>ek(di,i))),plA=areas.flatMap(pc).map(p=>'v:'+p.n),shA=shop.map(s=>'b:'+s[0]),prA=prepAll().map(x=>'p:'+x[1]),tfN=split(TFSTEPS).length,tfD=split(TFSTEPS).filter((x,i)=>ck('tf:'+i)).length,sY=exps.reduce((a,e)=>a+e.y,0),sW=exps.reduce((a,e)=>a+won(e),0);
+return `<div class="top"><div><div class="mut">${n.getMonth()+1}월 ${n.getDate()}일 ${'일월화수목금토'[n.getDay()]}요일</div><div class="clock">${p2(h)}:${p2(n.getMinutes())}</div></div><span class="pill">${dd}</span></div>
+<div class="tiles"><button class="tile t1" data-a="go" data-v="ev"><b>일정</b><span>${f(evA)} 완료</span></button>
+<button class="tile t2" data-a="go" data-v="pl"><b>가고싶은곳</b><span>${f(plA)} 다녀옴</span></button>
+<button class="tile t3" data-a="go" data-v="sh"><b>쇼핑 리스트</b><span>${f(shA)} 구매</span></button>
+<button class="tile t4" data-a="go" data-v="pr"><b>준비물</b><span>${f(prA)} 챙김</span></button>
+<button class="tile t5" data-a="go" data-v="tf"><b>택스프리</b><span>${tfD} / ${tfN} 단계</span></button>
+<button class="tile t6" data-a="go" data-v="ex"><b>여행경비</b><span>¥${fm(sY)} · 약 ${fm(sW)}원</span></button></div>
+<a class="go" target="_blank" rel="noopener" href="${dir('소테츠 프레사 인 도쿄 니혼바시 가야바초')}">숙소로 길찾기</a>
+<div class="sec"><b>지금은 ${sl[1]} 시간이에요</b><span class="mut">${live?'오늘':D.d} 동선(${da.join(' · ')})에서 골랐어요${live?'':' · 여행 전이라 첫날 기준'}</span></div>
+<div class="card">${rec.length?rec.map(rc).join(''):'<div class="mut">이 동선의 장소를 모두 다녀왔어요</div>'}</div>
+${nx?`<div class="sec"><b>다음 일정</b></div><div class="card">${evRow(nx[0],ek(S.day,nx[1]))}</div>`:''}`}
+function ev(){const D=DAYS[S.day],c=D.ev.filter((e,i)=>ck(ek(S.day,i))).length;
+return `<div class="chips">${DAYS.map((x,i)=>`<button class="chip ${i==S.day?'on':''}" data-a="day" data-v="${i}">${x.d} ${x.w}</button>`).join('')}</div>
+<div class="card" style="padding-bottom:6px"><h2>${D.t}</h2><div class="mut">${D.d} (${D.w}) · ${c} / ${D.ev.length} 완료</div><div style="margin-top:8px">${D.ev.map((e,i)=>evRow(e,ek(S.day,i))).join('')}</div></div>`}
+function pl(){const all=lines(S.area),cats=['전체','★',...new Set(all.map(p=>p[0]))],list=all.filter(p=>S.cat=='전체'||(S.cat=='★'?ck('s:'+p[1]):p[0]==S.cat)),sel=list.filter(p=>ck('s:'+p[1])),rl=sel.length?sel:list;
+return `<div class="chips">${areas.map(a=>`<button class="chip ${a==S.area?'on':''}" data-a="area" data-v="${esc(a)}">${a}</button>`).join('')}</div>
+<div class="chips">${cats.map(c=>`<button class="chip ${c==S.cat?'on':''}" data-a="cat" data-v="${c}">${c=='★'?'★ 꼭 갈 곳':c}</button>`).join('')}</div>
+${rl.length>1?`<a class="go" target="_blank" rel="noopener" href="${rt(rl)}">내 위치에서 ${sel.length?'★ 꼭 갈 곳':'목록 순서대로'} 길찾기 (최대 10곳)</a>`:''}
+<div class="card">${list.length?'':'<div class="mut">★를 눌러 꼭 갈 곳을 표시해 보세요</div>'}${list.map((p,i)=>{const on=ck('v:'+p[1]);return `<div class="pl ${on?'done':''}"><div class="no">${i+1}</div><div class="bd"><b>${p[1]}<span class="${tc(p[0])}">${p[0]}</span></b><span>${p[2]||''}</span></div>${star('s:'+p[1])}${map(p[1]+' 도쿄')}${chk('v:'+p[1],on)}</div>`}).join('')}</div>
+<div class="mut" style="text-align:center">목록은 종류별로 묶여 있어요. ★로 꼭 갈 곳을 표시하면 그곳들만 모아서 길찾기할 수 있어요.</div>
+<div class="card form"><h2>장소 추가</h2><select id="nc">${['쇼핑','드럭','맛집','카페','관광','체인','돼지'].map(c=>`<option>${c}</option>`).join('')}</select><input id="nn" placeholder="이름 (구글맵에서 검색되는 이름)"><input id="nm" placeholder="메모 (선택)"><button class="go" data-a="addp">${S.area}에 추가</button></div>`}
+function sh(){const r=store.r||8.3,done=shop.filter(s=>ck('b:'+s[0])).length,tot=shop.reduce((a,s)=>a+(+s[2]||0),0),left=shop.reduce((a,s)=>a+(ck('b:'+s[0])?0:+s[2]||0),0);
+const g={};shop.forEach(s=>{const k=s[3]||'매장 미정';(g[k]=g[k]||[]).push(s)});
+return `<div class="card sum"><div class="mut">남은 예상 금액</div><div class="big">¥${left.toLocaleString()}</div><div>약 ${Math.round(left*r).toLocaleString()}원 · 환율 <input class="rate" type="number" step="0.1" value="${r}" data-a="rate"></div>
+<div class="bar"><i style="width:${done/shop.length*100}%"></i></div><div class="mut">${done} / ${shop.length}개 구매 · 전체 ¥${tot.toLocaleString()}</div></div>
+${Object.entries(g).map(([n,l])=>`<div class="card"><h2>${n}</h2>${l.map(s=>{const on=ck('b:'+s[0]);return `<div class="pl ${on?'done':''}">${chk('b:'+s[0],on)}${th(s)}<div class="bd"><b>${s[0]}</b><span>${s[1]}</span></div>${+s[2]?`<div class="yen"><b>¥${(+s[2]).toLocaleString()}</b>${Math.round(s[2]*r).toLocaleString()}원</div>`:''}</div>`}).join('')}</div>`).join('')}`}
+function pr(){const all=prepAll(),done=all.filter(x=>ck('p:'+x[1])).length,cats=[...new Set(all.map(x=>x[0]))],sel=S.pc||PC[0];
+return `<div class="card sum"><div class="mut">챙긴 짐</div><div class="big">${done} / ${all.length}</div><div class="bar"><i style="width:${all.length?done/all.length*100:0}%"></i></div><div class="mut">출발 12/26 · ${dd}</div></div>
+<div class="card qa"><select id="pc" data-a="pc">${PC.map(c=>`<option ${c==sel?'selected':''}>${c}</option>`).join('')}</select><input id="pn" placeholder="준비물 바로 추가" autocomplete="off"><button data-a="addr">추가</button></div>
+${cats.map(c=>{const l=all.filter(x=>x[0]==c),d=l.filter(x=>ck('p:'+x[1])).length;return `<div class="card"><h2>${c}</h2><div class="mut">${d} / ${l.length}</div>${l.map(x=>{const on=ck('p:'+x[1]);return `<div class="pl ${on?'done':''}">${chk('p:'+x[1],on)}<div class="bd"><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div>${x[3]>=0?`<button class="x" data-a="delp" data-i="${x[3]}" aria-label="삭제">✕</button>`:''}</div>`}).join('')}</div>`}).join('')}`}
+function addPrep(){const n=$('#pn').value.trim();if(!n)return;const c=$('#pc').value;S.pc=c;prep.push({c,n,m:''});put('tkr',prep);S.pf=1;render()}
+function spend(){const r=rate(),d=S.dr,tY=exps.reduce((a,e)=>a+e.y,0),tW=exps.reduce((a,e)=>a+won(e),0),byc={};
+exps.forEach(e=>byc[e.c]=(byc[e.c]||0)+e.y);
+const days=[...new Set(exps.map(e=>e.d))].sort().reverse(),pv=+d.w>0?'≈ '+fm(+d.w)+'원 (직접 입력)':+d.y>0?'≈ '+fm(d.y*r)+'원':'';
+const cat=Object.entries(byc).map(([c,v])=>c+' ¥'+fm(v)).join(' · ');
+return `<div class="card sum"><div class="mut">총 지출</div><div class="big">¥${fm(tY)}</div><div>약 ${fm(tW)}원 · 환율 <input class="rate" type="number" step="0.1" value="${r}" data-a="rate"></div>
+<div class="mut">영수증 ${exps.length}건${cat?' · '+cat:''}</div><div class="mut">환율은 살것 탭과 같이 써요</div></div>
+<div class="card form2"><h2>지출 추가</h2>
+<div class="row"><input type="number" inputmode="numeric" placeholder="금액 (엔)" value="${d.y||''}" data-a="df" data-f="y"><div class="won" id="ewon">${pv}</div></div>
+<div class="row"><select data-a="df" data-f="c">${ECATS.map(c=>`<option ${c==(d.c||ECATS[0])?'selected':''}>${c}</option>`).join('')}</select><input type="date" value="${d.d||today()}" data-a="df" data-f="d"></div>
+<input placeholder="가게·내용 (선택)" value="${esc(d.n||'')}" data-a="df" data-f="n">
+<input type="number" inputmode="numeric" placeholder="카드 청구 원화 (선택, 넣으면 이 금액으로 계산)" value="${d.w||''}" data-a="df" data-f="w">
+<label class="tfl"><input type="checkbox" ${d.t?'checked':''} data-a="df" data-f="t"> 택스프리 대상</label>
+<div class="row"><label class="btn">${S.dp?'다시 촬영':'영수증 촬영'}<input type="file" accept="image/*" capture="environment" hidden data-a="rphoto"></label><label class="btn">앨범<input type="file" accept="image/*" hidden data-a="rphoto"></label>${S.dp?`<img class="ph" src="${S.dp}">`:''}<button class="add" data-a="adde">추가</button></div>
+${S.msg?`<div class="warn">${esc(S.msg)}</div>`:''}</div>
+${exps.length?days.map(day=>{const l=exps.filter(e=>e.d==day),y=l.reduce((a,e)=>a+e.y,0),w=l.reduce((a,e)=>a+won(e),0);
+return `<div class="card"><h2>${day.slice(5).replace('-','/')}</h2><div class="mut">¥${fm(y)} · 약 ${fm(w)}원</div>${l.slice().reverse().map(e=>`<div class="pl">${rcp[e.id]?`<img class="ph" src="${rcp[e.id]}" data-a="zr" data-id="${e.id}">`:''}<div class="bd"><b>${esc(e.n||e.c)}<span class="tag">${e.c}</span>${e.tf?'<span class="tag ch">택스프리</span>':''}</b><span>${e.w>0?'카드 청구 ':''}${fm(won(e))}원</span></div><div class="yen"><b>¥${fm(e.y)}</b></div><button class="x" data-a="dele" data-id="${e.id}" aria-label="삭제">✕</button></div>`).join('')}</div>`}).join(''):'<div class="card"><div class="mut">영수증을 찍거나 금액을 넣어서 첫 지출을 추가해 보세요</div></div>'}`}
+function addExp(){const d=S.dr,y=Math.round(+String(d.y||'').replace(/,/g,''));
+if(!(y>0)){S.msg='금액(엔)을 입력해 주세요';render();return}
+const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:d.d||today(),n:(d.n||'').trim(),c:d.c||ECATS[0],y,w:Math.round(+d.w)||0,tf:!!d.t};
+S.msg='';exps.push(e);putx('tke',exps);
+if(S.dp){rcp[e.id]=S.dp;if(!putx('tkep',rcp)){delete rcp[e.id];S.msg='사진 저장 공간이 가득 차서 영수증 사진은 저장하지 못했어요. 금액은 저장됐어요'}}
+S.dr={d:e.d,c:e.c};S.dp='';render()}
+const lbr=()=>rcp[S.zr]?`<div class="lb" data-a="close"><img src="${rcp[S.zr]}"></div>`:'';
+function tfree(){const steps=split(TFSTEPS),done=steps.filter((x,i)=>ck('tf:'+i)).length,list=exps.filter(e=>e.tf).sort((a,b)=>a.d<b.d?-1:1),sum=list.reduce((a,e)=>a+e.y,0);
+let txt=TFMEMO;try{const v=localStorage.getItem('tkm');if(v!==null)txt=v}catch(e){}
+return `<div class="card sum"><div class="mut">택스프리 진행도</div><div class="big">${done} / ${steps.length}</div><div class="bar"><i style="width:${done/steps.length*100}%"></i></div><div class="mut">구매 ${list.length}건 · ¥${fm(sum)} (세금 포함)</div></div>
+<div class="card"><h2>진행 단계</h2>${steps.map((x,i)=>{const on=ck('tf:'+i);return `<div class="pl ${on?'done':''}">${chk('tf:'+i,on)}<div class="bd"><b>${esc(x[1])}</b><span>${esc(x[0])}</span></div></div>`}).join('')}</div>
+<div class="card"><h2>택스프리 구매 목록</h2><div class="mut">경비 탭에서 택스프리 대상에 체크하면 여기에 모여요. 세금 제외 5,000엔 이상이 대상이라, 세금 포함으로는 약 5,500엔 이상이에요. 정확한 건 영수증의 세금 제외 금액으로 확인하세요.</div>
+${list.length?list.map(e=>{const k=ck('tr:'+e.id);return `<div class="pl ${k?'done':''}">${chk('tr:'+e.id,k)}<div class="bd"><b>${esc(e.n||e.c)}</b><span>${e.d.slice(5).replace('-','/')} · ${e.y>=5500?'기준을 넘을 수 있어요':'5,000엔 미만일 수 있어요'} · 체크하면 영수증 보관 완료</span></div><div class="yen"><b>¥${fm(e.y)}</b></div></div>`}).join(''):'<div class="mut" style="margin-top:8px">아직 없어요</div>'}</div>
+<div class="card"><h2>메모장</h2><textarea id="tfm" rows="20" data-a="memo">${esc(txt)}</textarea><button class="rs" data-a="memorst">${S.mrc?'정말 처음 내용으로 되돌릴까요? 한 번 더 누르세요':'처음 내용으로 되돌리기'}</button></div>`}
+const T={hm:['',hm],ev:['일정',ev],pl:['가고싶은곳',pl],sh:['쇼핑 리스트',sh],pr:['준비물',pr],tf:['택스프리',tfree],ex:['여행경비',spend]};
+function render(){try{const[t,f]=T[S.tab];
+$('#app').innerHTML=(t?`<div class="ttl">${t}<span class="pill">${dd}</span></div>`:'')+f()+(S.z?lb():'')+(S.zr?lbr():'');
+$('#nav').innerHTML=[['hm','홈'],['ev','일정'],['pl','장소'],['sh','살것'],['pr','준비'],['tf','면세'],['ex','경비']].map(x=>`<button class="${S.tab==x[0]?'on':''}" data-a="go" data-v="${x[0]}">${x[1]}</button>`).join('');if(S.pf){S.pf=0;const e=$('#pn');if(e&&e.focus)e.focus()}}catch(e){showErr(e.message)}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v;
+if(a=='go')S.tab=v;else if(a=='day')S.day=+v;else if(a=='area'){S.area=v;S.cat='전체'}else if(a=='cat')S.cat=v;else if(a=='zoom')S.z=v;else if(a=='close'){S.z='';S.zr=''}else if(a=='star'){const k=t.dataset.k;store[k]?delete store[k]:store[k]=1;put('tk',store)}else if(a=='addp'){const n=$('#nn').value.trim();if(!n)return;cust.push({a:S.area,c:$('#nc').value,n,m:$('#nm').value.trim()});put('tkc',cust)}else if(a=='addr'){addPrep();return}else if(a=='delp'){prep.splice(+t.dataset.i,1);put('tkr',prep)}else if(a=='adde'){addExp();return}else if(a=='dele'){const id=t.dataset.id;exps=exps.filter(e=>e.id!=id);delete rcp[id];putx('tke',exps);putx('tkep',rcp)}else if(a=='zr'){S.zr=t.dataset.id}else if(a=='memorst'){if(S.mrc){try{localStorage.removeItem('tkm')}catch(e){}S.mrc=0}else S.mrc=1}else return;
+render();if(a=='go')scrollTo(0,0)});
+document.addEventListener('change',e=>{const t=e.target,a=t.dataset.a;
+if(a=='chk'){const k=t.dataset.k;store[k]?delete store[k]:store[k]=1;put('tk',store);render()}
+else if(a=='pc'){S.pc=t.value}else if(a=='df'){S.dr[t.dataset.f]=t.type=='checkbox'?t.checked:t.value}else if(a=='rphoto'&&t.files[0]){const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,900/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.dp=c.toDataURL('image/jpeg',.6);render()};im.src=URL.createObjectURL(t.files[0])}else if(a=='rate'){store.r=parseFloat(t.value)||8.3;put('tk',store);render()}
+else if(a=='photo'&&t.files[0]){const im=new Image(),n=t.dataset.n;im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,400/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pics[n]=c.toDataURL('image/jpeg',.8);put('tkp',pics);S.z='';render()};im.src=URL.createObjectURL(t.files[0])}});
+document.addEventListener('input',e=>{const t=e.target,a=t.dataset&&t.dataset.a;
+if(a=='df'){S.dr[t.dataset.f]=t.type=='checkbox'?t.checked:t.value;if(t.dataset.f=='y'||t.dataset.f=='w'){const el=$('#ewon');if(el)el.textContent=+S.dr.w>0?'≈ '+fm(+S.dr.w)+'원 (직접 입력)':+S.dr.y>0?'≈ '+fm(S.dr.y*rate())+'원':''}}
+else if(a=='memo'){try{localStorage.setItem('tkm',t.value)}catch(err){}}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target&&e.target.id=='pn'){e.preventDefault();addPrep()}});
+window.render=render;window.S=S;render();setInterval(()=>{if(S.tab=='hm'&&!S.z)render()},30000);
+})();
+</script>
+<script src="photos.js"></script>
+</body></html>
